@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学业预警助手 · 企业智能体演示</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:#f97316;--accent-dark:#f97316;--accent-soft:#f9731618}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">⚠️</div>
+    <div><h1>学业预警助手<span class="beta">演示 Demo</span></h1>
+      <p>挂科之前先拉一把，把预警发到该发的人手上</p></div>
+  </div>
+  <div class="badges"><span class="badge">教育</span>
+    <span class="badge alt">智能体构建</span>
+    <span class="badge">前端交互演示 · 数据为模拟样例</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-view="dashboard">📊 工作台</button>
+  <button class="tab" data-view="chat">💬 智能对话</button>
+  <button class="tab" data-view="workflow">🔄 任务流</button>
+  <button class="tab" data-view="knowledge">📚 知识库</button>
+  <button class="tab" data-view="audit">📜 审计日志</button>
+</nav>
+
+<main>
+<section class="view active" id="view-dashboard">
+  <h2 class="sec-title">核心指标</h2>
+  <div class="kpis">
+      <div class="kpi"><div class="kpi-label">在监学生</div>
+        <div class="kpi-value">12,486 人</div><div class="kpi-change">全覆盖</div></div>
+      <div class="kpi"><div class="kpi-label">预警学生</div>
+        <div class="kpi-value">386 人</div><div class="kpi-change">占 3.1%</div></div>
+      <div class="kpi"><div class="kpi-label">干预成功率</div>
+        <div class="kpi-value">72.4%</div><div class="kpi-change">+14%</div></div>
+      <div class="kpi"><div class="kpi-label">预警提前量</div>
+        <div class="kpi-value">4.2 周</div><div class="kpi-change">↑ 2.6 周</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3>业务数据概览 <span class="pill">实时模拟</span></h3>
+      <table><thead><tr><th>学号</th><th>学院</th><th>预警等级</th><th>主要风险</th></tr></thead><tbody>
+        <tr><td>2022****018</td><td>计算机</td><td>红色</td><td>缺勤 + 测验</td></tr>
+        <tr><td>2023****042</td><td>机械</td><td>橙色</td><td>作业提交率低</td></tr>
+        <tr><td>2024****117</td><td>经管</td><td>黄色</td><td>图书馆出勤下降</td></tr>
+        <tr><td>2022****086</td><td>计算机</td><td>红色</td><td>3 门不及格</td></tr>
+        <tr><td>2023****203</td><td>外语</td><td>橙色</td><td>连续缺勤</td></tr>
+      </tbody></table></div>
+    <div>
+      <div class="card"><h3>Agent 能力</h3><div class="cap-list">
+        <span class="cap">多源数据</span>
+        <span class="cap">分级预警</span>
+        <span class="cap">干预闭环</span>
+      </div><h3>快捷操作</h3><div class="quick">
+        <button data-quick="立即生成今日分析报告">立即生成今日分析报告 →</button>
+        <button data-quick="查看全部异常与待办">查看全部异常与待办 →</button>
+        <button data-quick="导出可溯源结果清单">导出可溯源结果清单 →</button>
+        <button data-quick="切换为自动执行模式">切换为自动执行模式 →</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-chat">
+  <h2 class="sec-title">智能对话 · 点击问题查看带引用的回答</h2>
+  <div class="chat-layout">
+    <div class="qa-list"><h3>试试这些问题</h3><div id="qlist"></div></div>
+    <div class="chat-box">
+      <div class="chat-head"><span class="status-dot"></span>
+        学业预警助手 <span class="pill">在线 · 引用可溯源</span></div>
+      <div class="chat-body" id="chatbody">
+        <div class="empty">👈 点击左侧问题，查看 Agent 如何结合知识库作答</div>
+      </div>
+      <div class="chat-foot"><span>演示环境：回答来自预置业务样例，非真实模型调用</span>
+        <span id="chatcount">0 轮对话</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-workflow">
+  <h2 class="sec-title">任务执行流 · 点击环节展开详情</h2>
+  <div class="card"><div class="flow" id="flow"></div></div>
+</section>
+
+<section class="view" id="view-knowledge">
+  <h2 class="sec-title">企业知识空间 · 按部门与岗位隔离</h2>
+  <div class="card">
+    <input class="search" id="docsearch" placeholder="搜索文档名称，例如：手册 / 规范 / 2026">
+    <div class="doc-grid" id="docgrid">
+        <div class="doc" data-name="学业预警管理办法.pdf"><div class="doc-icon">📄</div>
+          <div class="doc-name">学业预警管理办法.pdf</div>
+          <div class="doc-meta"><span>78 片段</span><span>2026-02-20</span></div></div>
+        <div class="doc" data-name="干预手册与帮扶资源库.docx"><div class="doc-icon">📄</div>
+          <div class="doc-name">干预手册与帮扶资源库.docx</div>
+          <div class="doc-meta"><span>164 片段</span><span>2026-09-10</span></div></div>
+        <div class="doc" data-name="预警模型特征说明.xlsx"><div class="doc-icon">📄</div>
+          <div class="doc-name">预警模型特征说明.xlsx</div>
+          <div class="doc-meta"><span>92 片段</span><span>2026-11-05</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-audit">
+  <h2 class="sec-title">操作审计 · 全链路可追溯</h2>
+  <div class="card"><ul class="audit" id="auditlist"></ul></div>
+</section>
+</main>
+
+<footer>学业预警助手 · 企业智能体前端交互演示 · 纯静态实现，无后端依赖</footer>
+<div class="toast" id="toast"></div>
+<script>
+const PROJECT = {
+  "name": "学业预警助手",
+  "chats": [
+    [
+      "哪些学生这学期风险最高？",
+      "共 48 人红色预警：① 12 人连续 2 周缺勤 > 6 学时；② 18 人中段测验 3 门不及格；③ 12 人作业提交率 < 30%；④ 6 人同时触发多项。建议优先联系辅导员开展谈话，并同步任课老师。",
+      "学业预警模型 v2.4 · 考勤/测验/作业数据"
+    ],
+    [
+      "生成张同学的干预方案",
+      "张某（计算机 2201 班）：近 4 周缺勤 8 学时、数据结构测验 52 分、作业提交率 20%。建议：① 辅导员本周内谈话；② 安排学业帮扶结对（同班前 10% 学生）；③ 任课老师提供补学材料；④ 2 周后复评。已生成任务卡，待确认下发。",
+      "《学业预警干预手册》· 帮扶资源库"
+    ],
+    [
+      "本月预警趋势如何？",
+      "本月新增预警 128 人（较上月 ↓18%），红色 48 人、橙色 214 人、黄色 124 人。下降主要得益于大一新生适应课程。计算机学院预警率最高（6.2%），建议开展专项学风建设。",
+      "学业预警月报 2026-11 · 学院分布"
+    ]
+  ],
+  "steps": [
+    [
+      "数据汇聚",
+      "完成",
+      "考勤 / 成绩 / 作业 / 图书馆"
+    ],
+    [
+      "特征提取",
+      "完成",
+      "28 项学业风险特征"
+    ],
+    [
+      "分级预警",
+      "完成",
+      "红 48 / 橙 214 / 黄 124"
+    ],
+    [
+      "方案生成",
+      "完成",
+      "个性化干预建议"
+    ],
+    [
+      "任务下发",
+      "待确认",
+      "辅导员确认后执行"
+    ]
+  ],
+  "features": [
+    "多源数据",
+    "分级预警",
+    "干预闭环"
+  ],
+  "domain": "教育"
+};
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* 视图切换 */
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.classList.remove('active'));
+  $$('.view').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  $('#view-' + t.dataset.view).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}));
+
+/* 问题列表与对话 */
+let rounds = 0;
+PROJECT.chats.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'qbtn'; b.textContent = c[0]; b.dataset.i = i;
+  b.onclick = () => ask(i, b);
+  $('#qlist').appendChild(b);
+});
+
+function ask(i, btn) {
+  $$('.qbtn').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  const box = $('#chatbody');
+  if (box.querySelector('.empty')) box.innerHTML = '';
+  const [q, a, src] = PROJECT.chats[i];
+  box.insertAdjacentHTML('beforeend',
+    `<div class="msg user"><div class="avatar">我</div><div class="bubble">${q}</div></div>`);
+  const wrap = document.createElement('div');
+  wrap.className = 'msg';
+  wrap.innerHTML = `<div class="avatar">🤖</div><div class="bubble"><span class="ans"></span>
+    <span class="source">📎 引用来源：${src}</span></div>`;
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+  const target = wrap.querySelector('.ans');
+  let n = 0;
+  const timer = setInterval(() => {
+    n += 3; target.textContent = a.slice(0, n);
+    box.scrollTop = box.scrollHeight;
+    if (n >= a.length) clearInterval(timer);
+  }, 12);
+  rounds++;
+  $('#chatcount').textContent = rounds + ' 轮对话';
+}
+
+/* 任务流 */
+PROJECT.steps.forEach((s, i) => {
+  const cls = s[1] === '完成' ? 'done' : (s[1].includes('待') ? 'pending' : '');
+  const el = document.createElement('div');
+  el.className = 'step ' + cls;
+  el.innerHTML = `<div class="step-dot">${cls === 'done' ? '✓' : (i+1)}</div>
+    <div class="step-body"><div class="step-name"><span>${s[0]}</span>
+      <span class="pill ${cls === 'done' ? 'ok' : (cls === 'pending' ? 'warn' : '')}">${s[1]}</span></div>
+      <div class="step-detail">${s[2]}</div></div>`;
+  el.onclick = () => el.classList.toggle('open');
+  $('#flow').appendChild(el);
+});
+
+/* 知识库搜索 */
+$('#docsearch').oninput = e => {
+  const k = e.target.value.trim().toLowerCase();
+  $$('.doc').forEach(d => d.style.display =
+    d.dataset.name.toLowerCase().includes(k) ? '' : 'none');
+};
+
+/* 快捷操作 / Toast */
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+$$('.quick button').forEach(b => b.onclick = () => toast('✅ ' + b.dataset.quick + '：演示环境已模拟执行'));
+
+/* 审计日志 */
+const auditEvents = [
+  ['14:02:18', '任务触发', PROJECT.name + ' 收到处理请求'],
+  ['14:02:19', '权限校验', '已验证部门与岗位可见范围'],
+  ['14:02:21', '知识检索', '命中企业知识空间 ' + PROJECT.docs.length + ' 份文档'],
+  ['14:02:24', '规则执行', '业务规则与约束校验完成'],
+  ['14:02:26', '人工门禁', '高风险动作进入待确认队列'],
+  ['14:02:27', '结果留痕', '输入输出写入审计日志（模拟）'],
+];
+auditEvents.forEach(e => {
+  $('#auditlist').insertAdjacentHTML('beforeend',
+    `<li><time>${e[0]}</time><span class="tag">${e[1]}</span><span>${e[2]}</span></li>`);
+});
+</script>
+</body>
+</html>
